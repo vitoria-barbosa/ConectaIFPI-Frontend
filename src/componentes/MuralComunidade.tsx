@@ -13,11 +13,12 @@ import {
 } from "../api/comunidade";
 import { usarAutenticacao } from "../contextos/ContextoAutenticacao";
 import {
-  MessageSquare,
   Send,
   CornerDownRight,
   Pencil,
   Trash2,
+  Users,
+  MessageCircleQuestionMark,
 } from "lucide-react";
 
 interface MuralComunidadeProps {
@@ -302,7 +303,7 @@ export const MuralComunidade: React.FC<MuralComunidadeProps> = ({ evento }) => {
       )}
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-bold text-[#1F2937] flex items-center gap-1.5 uppercase tracking-wide">
-          <MessageSquare className="w-4 h-4 text-[#27A344]" />
+          <Users className="w-4 h-4 text-[#27A344]" />
           Comunidade
         </h2>
       </div>
@@ -369,8 +370,7 @@ export const MuralComunidade: React.FC<MuralComunidadeProps> = ({ evento }) => {
                         <button
                           type="button"
                           disabled={
-                            salvandoComunicado ||
-                            Boolean(excluindoComunicadoId)
+                            salvandoComunicado || Boolean(excluindoComunicadoId)
                           }
                           aria-label="Editar comunicado"
                           title="Editar comunicado"
@@ -440,10 +440,10 @@ export const MuralComunidade: React.FC<MuralComunidadeProps> = ({ evento }) => {
 
       {/* BLOCO 2: DÚVIDAS E PERGUNTAS */}
       <div>
-        <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2 flex items-center gap-1">
-          <MessageSquare className="w-3.5 h-3.5 text-gray-500" />
-          Perguntas dos Participantes
-        </h3>
+        <h2 className="text-sm font-bold text-[#1F2937] uppercase tracking-wide mb-2 flex items-center gap-1.5">
+          <MessageCircleQuestionMark className="w-4 h-4 text-[#27A344]" />
+          Perguntas e Respostas
+        </h2>
 
         {autenticado ? (
           <form onSubmit={submeterPergunta} className="mb-3 flex gap-1.5">
@@ -534,42 +534,42 @@ export const MuralComunidade: React.FC<MuralComunidadeProps> = ({ evento }) => {
                   </p>
                 )}
 
-                {usuario?.id === duv.autorId && perguntaEditandoId !== duv.id && (
-                  <div className="mt-1.5 flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        definirPerguntaEditandoId(duv.id);
-                        definirTextoPerguntaEditando(duv.pergunta);
-                      }}
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#1E5E26] cursor-pointer"
-                    >
-                      <Pencil className="w-3 h-3" />
-                      Editar
-                    </button>
-                    <button
-                      type="button"
-                      disabled={excluindoPerguntaId === duv.id}
-                      onClick={() => void removerPergunta(duv)}
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#CD191E] cursor-pointer disabled:opacity-50"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      Excluir
-                    </button>
-                  </div>
-                )}
-                {eOrganizadorDesteEvento &&
-                  usuario?.id !== duv.autorId && (
-                    <button
-                      type="button"
-                      disabled={excluindoPerguntaId === duv.id}
-                      onClick={() => void removerPergunta(duv)}
-                      className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#CD191E] cursor-pointer disabled:opacity-50"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      Excluir pergunta
-                    </button>
+                {usuario?.id === duv.autorId &&
+                  perguntaEditandoId !== duv.id && (
+                    <div className="mt-1.5 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          definirPerguntaEditandoId(duv.id);
+                          definirTextoPerguntaEditando(duv.pergunta);
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#1E5E26] cursor-pointer"
+                      >
+                        <Pencil className="w-3 h-3" />
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        disabled={excluindoPerguntaId === duv.id}
+                        onClick={() => void removerPergunta(duv)}
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#CD191E] cursor-pointer disabled:opacity-50"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        Excluir
+                      </button>
+                    </div>
                   )}
+                {eOrganizadorDesteEvento && usuario?.id !== duv.autorId && (
+                  <button
+                    type="button"
+                    disabled={excluindoPerguntaId === duv.id}
+                    onClick={() => void removerPergunta(duv)}
+                    className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-[#CD191E] cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Excluir pergunta
+                  </button>
+                )}
 
                 {duv.resposta ? (
                   <div className="mt-1.5 pl-2.5 border-l-2 border-[#27A344] bg-emerald-50/50 p-1.5 rounded-r text-[11px]">

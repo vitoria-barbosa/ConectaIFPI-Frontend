@@ -96,8 +96,10 @@ Inspirada no design limpo do SUAP e nas cores oficiais do IFPI:
 ```env
 VITE_SUPABASE_URL=https://seu-projeto.supabase.co
 VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica
-# Opcional em produção; no desenvolvimento, o Vite usa o proxy para localhost:3000.
+# Build de produção: URL pública da API. Deixe vazio no desenvolvimento.
 VITE_API_URL=https://sua-api
+# Desenvolvimento: destino do proxy /api (padrão: https://conectaifpi-backend.onrender.com).
+# API_PROXY_TARGET=http://localhost:3000
 ```
 
 Configure essas variáveis em `.env.local`. O frontend usa a chave pública do Supabase para autenticação; chamadas de dados são encaminhadas à API separada.
@@ -194,7 +196,7 @@ Este repositório contém a aplicação React em `src/`. O backend Express é ma
 
 1. Copie `.env.example` para `.env.local` e preencha as credenciais públicas do Supabase.
 2. Execute `npm install`.
-3. Inicie o backend na porta 3000 e execute `npm run dev`; o Vite encaminha as chamadas `/api` para `http://localhost:3000`.
+3. Execute `npm run dev`; o Vite encaminha as chamadas `/api` para a API hospedada (`https://conectaifpi-backend.onrender.com`). Para usar um backend local, defina `API_PROXY_TARGET=http://localhost:3000` no `.env.local`.
 4. Para apontar para uma API hospedada em outro endereço, configure `VITE_API_URL` no ambiente de build e `FRONTEND_URL` no backend.
 
 `npm run build` valida os tipos TypeScript e gera os arquivos estáticos em `dist/`.

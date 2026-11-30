@@ -56,17 +56,8 @@ export const PaginaCatalogo: React.FC<PaginaCatalogoProps> = ({
             Nenhum evento encontrado
           </h3>
           <p className="text-[11px] text-gray-500 mt-0.5">
-            Tente limpar a busca ou selecionar outra área temática.
+            Ajuste a busca ou remova algum filtro acima para ver mais eventos.
           </p>
-          <button
-            onClick={() => {
-              aoSelecionarArea("Todos");
-              aoAlterarTermoBusca("");
-            }}
-            className="mt-3 px-3 py-1.5 bg-[#27A344] text-white rounded-lg text-xs font-bold hover:bg-[#208337] transition-colors cursor-pointer"
-          >
-            Limpar Filtros
-          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
