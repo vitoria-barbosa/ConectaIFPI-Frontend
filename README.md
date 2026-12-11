@@ -38,7 +38,7 @@ O campus tem muitas atividades espalhadas entre auditórios, praças e blocos ac
 - Agenda pessoal (favoritos) para usuários autenticados.
 - Cadastro e gestão de eventos por servidores, com delegação de coorganizadores.
 - Mural da comunidade: comunicados oficiais e dúvidas com resposta da organização.
-- Links para o SUAP (inscrição, página do evento e certificado).
+- Links para o SUAP (inscrição, página do evento e certificado)
 
 **Fora do MVP**
 
