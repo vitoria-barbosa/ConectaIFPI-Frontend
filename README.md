@@ -1,202 +1,201 @@
-# ConectaIFPI — Campus Teresina Central
+# ConectaIFPI — Frontend (Campus Teresina Central)
 
 MVP de uma plataforma unificada para divulgação, descoberta e acompanhamento de eventos acadêmicos, científicos e de extensão do **Instituto Federal do Piauí (IFPI) — Campus Teresina Central**.
 
-O **ConectaIFPI** atua como uma vitrine interativa para a comunidade acadêmica e externa, facilitando a navegação na programação dos eventos, centralizando avisos em tempo real e integrando-se organicamente com o ecossistema oficial do SUAP.
+O **ConectaIFPI** funciona como uma vitrine interativa para a comunidade acadêmica e externa: facilita a navegação pela programação dos eventos, centraliza avisos e encaminha o usuário ao SUAP oficial para inscrição e certificados.
 
-_Projeto elaborado para aplicar os conteúdos ministrados da matéria Tópicos Especiais em Programação - Assunto: Programação assistida por IA._
+_Trabalho final da disciplina Tópicos Especiais em Programação (TEC-1053), IFPI, 2026/2. Tema: software verificável com apoio de IA._
 
-## 🎯 Visão Geral
+| Documento | Onde está |
+| --- | --- |
+| Especificação completa (RF, histórias de usuário, critérios de aceitação e cenários BDD) | [`ESPECIFICACAO.md`](./ESPECIFICACAO.md) |
+| Instruções de contexto para agentes de IA | [`AGENTS.md`](./AGENTS.md) |
+| API (Express + Supabase) | [ConectaIFPI-Backend](https://github.com/vitoria-barbosa/ConectaIFPI-Backend) |
+| Registro de uso de IA | [Seção neste README](#-registro-de-uso-de-ia) |
 
-O campus conta com um alto volume de atividades distribuídas entre auditórios, praças e blocos acadêmicos. O ConectaIFPI resolve a fragmentação da comunicação fornecendo:
+---
 
-- Acesso imediato ao catálogo completo de eventos com filtros por área de conhecimento.
-- Seção **"Acontecendo Agora"** para consulta rápida do que está em andamento no exato momento.
-- Agenda personalizada para participantes salvarem seus eventos de interesse.
-- Espaço comunitário com murais de comunicados oficiais e dúvidas.
+## 🧭 Especificação resumida
 
-## ✨ Funcionalidades Principais
+### Problema
 
-| Requisito       | Funcionalidade              | Descrição                                                                                                                                   |
-| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RF01 / HU01** | **Vitrine de Eventos**      | Catálogo público com busca e filtros por área (Tecnologia, Gestão, Licenciaturas, Indústria, Saúde e Cultura).                              |
-| **RF02 / HU02** | **Acontecendo Agora**       | Destaque dinâmico de atividades ativas em tempo real no fuso horário local.                                                                 |
-| **RF03**        | **Priorização Inteligente** | Destaque automático no topo para eventos com inscrições abertas ou com atividades no dia corrente.                                          |
-| **RF04 / HU04** | **Página Detalhada**        | Informações completas do evento: local exato, carga horária, público-alvo, capa e organizadores.                                            |
-| **RF06 / HU05** | **Agenda Pessoal**          | Recurso de favoritar eventos e montar uma grade personalizada de participação.                                                              |
-| **RF07 / HU03** | **Gestão de Papéis**        | Diferenciação entre servidores (criadores nativos), estudantes (participantes ou coorganizadores com e-mail institucional) e público geral. |
-| **RF08 / HU06** | **Mural da Comunidade**     | Canal direto para comunicados oficiais urgentes e sessão de perguntas e respostas respondidas pela equipe organizadora.                     |
-| **RF09 / HU07** | **Links Oficiais SUAP**     | Redirecionamento seguro para inscrição e emissão formal de certificados.                                                                    |
+O campus tem muitas atividades espalhadas entre auditórios, praças e blocos acadêmicos, e a divulgação fica fragmentada em vários canais. Quem está no campus não consegue ver com facilidade o que está acontecendo, onde e quando.
 
-## 🔗 Integração Institucional (SUAP)
+### Público
 
-> **Atenção:** O ConectaIFPI **não** substitui as instâncias acadêmicas oficiais.
+- **Estudantes** (e-mail `@aluno.ifpi.edu.br`): participantes e possíveis coorganizadores.
+- **Servidores** (e-mail `@ifpi.edu.br`): criam e organizam eventos.
+- **Público externo**: consulta a vitrine e pode se cadastrar com e-mail pessoal.
 
-- **Inscrições e Matrículas:** O ConectaIFPI **não** processa inscrições nem aloca vagas internamente.
-- **Certificação:** A emissão de certificados oficiais com validação jurídica permanece restrita e exclusiva ao **SUAP**.
-- **Comportamento do Sistema:** O ConectaIFPI apresenta botões contextuais que guiam o usuário diretamente para as rotas seguras do SUAP com parâmetros de segurança (`target="_blank" rel="noopener noreferrer"`).
+### Escopo
 
-## 🛠️ Tecnologias Utilizadas
+**Dentro do MVP**
 
-### Frontend
+- Vitrine pública com busca e filtros por área do conhecimento.
+- Seção "Acontecendo Agora" (fuso `America/Fortaleza`).
+- Priorização de eventos com inscrições abertas ou que ocorrem no dia.
+- Página de detalhes do evento.
+- Agenda pessoal (favoritos) para usuários autenticados.
+- Cadastro e gestão de eventos por servidores, com delegação de coorganizadores.
+- Mural da comunidade: comunicados oficiais e dúvidas com resposta da organização.
+- Links para o SUAP (inscrição, página do evento e certificado).
 
-- **React.js**: Biblioteca base para construção da interface declarativa.
-- **Tailwind CSS**: Estilização utilitária e responsiva baseada na identidade institucional.
-- **Lucide Icons**: Ícones minimalistas para interface.
+**Fora do MVP**
 
-### Backend
+- Inscrição, matrícula ou controle de vagas (responsabilidade do SUAP).
+- Emissão de certificados (responsabilidade do SUAP).
+- Programação interna de cada evento, como atividades e trilhas (RF10).
+- Integração automática com a API do SUAP: os links são cadastrados manualmente.
 
-- **Node.js + Express.js**: Arquitetura em camadas (MVC + Camada de Serviços).
-- **Supabase**:
-  - **PostgreSQL**: Banco de dados relacional.
-  - **Auth**: Autenticação e gestão de sessões.
-  - **Row Level Security (RLS)**: Controle estrito de acesso e permissões direto no banco de dados.
-- **Imagens de eventos**: Arquivos JPG, PNG e WebP de até 5 MB são armazenados no bucket público `fotos-eventos` do Supabase Storage; o banco guarda o caminho do objeto no formato `<id-do-evento>/<arquivo>`.
+### Fluxo principal e critérios de aceitação
 
-## 📁 Estrutura do Repositório
+**Entrada:** o visitante abre a página inicial e escolhe uma área ou digita uma busca.
+**Regra de negócio:** o filtro restringe a lista por área. Eventos com inscrições abertas ou que acontecem hoje vão para o topo, e eventos em andamento aparecem em "Acontecendo Agora".
+**Resultado observável:** lista filtrada e ordenada, com cartões de evento, e o destaque "Acontecendo Agora".
+
+| Critério | Origem | Como verificar |
+| --- | --- | --- |
+| A vitrine abre sem autenticação | HU01, critério 1 | Abrir a página inicial em aba anônima |
+| O filtro por área mostra apenas eventos da área escolhida | HU01, cenário 1 | Selecionar "Tecnologia" e conferir os cartões |
+| Eventos com inscrições abertas ou do dia aparecem no topo | HU01, cenário 2 | Comparar a ordem com as datas dos eventos cadastrados |
+| Evento em andamento aparece em "Acontecendo Agora" com local e término | HU02, cenário 1 | Cadastrar um evento cujo horário inclua o momento atual |
+| Sem eventos em andamento, a seção informa isso | HU02, cenário 2 | Consultar a seção quando nenhum evento estiver em andamento |
+
+Os demais critérios (HU03 a HU07) estão em [`ESPECIFICACAO.md`](./ESPECIFICACAO.md).
+
+---
+
+## ✨ Funcionalidades
+
+| Requisito | Funcionalidade | Descrição |
+| --- | --- | --- |
+| **RF01 / HU01** | **Vitrine de Eventos** | Catálogo público com busca e filtros por área (Tecnologia, Gestão, Licenciaturas, Indústria, Saúde e Cultura). |
+| **RF02 / HU02** | **Acontecendo Agora** | Destaque das atividades em andamento, no fuso horário local. |
+| **RF03** | **Priorização** | Eventos com inscrições abertas ou com atividades no dia ficam no topo. |
+| **RF04 / HU04** | **Página Detalhada** | Local, carga horária, público-alvo, capa e organizadores do evento. |
+| **RF06 / HU05** | **Agenda Pessoal** | Favoritar eventos e montar uma grade pessoal de participação. |
+| **RF07 / HU03** | **Gestão de Papéis** | Servidores (criadores), estudantes (participantes ou coorganizadores com e-mail institucional) e público externo. |
+| **RF08 / HU06** | **Mural da Comunidade** | Comunicados oficiais e perguntas respondidas pela organização. |
+| **RF09 / HU07** | **Links Oficiais SUAP** | Redirecionamento seguro para inscrição e emissão de certificados. |
+
+### 🔗 Integração institucional (SUAP)
+
+> O ConectaIFPI **não** substitui o SUAP.
+
+- Não processa inscrições nem aloca vagas.
+- Não emite certificados; a certificação oficial continua exclusiva do SUAP.
+- Os botões levam às páginas do SUAP com `target="_blank" rel="noopener noreferrer"`.
+
+---
+
+## 🛠️ Tecnologias
+
+- **React 19** + **TypeScript**, empacotados com **Vite**.
+- **Tailwind CSS 4** para estilização.
+- **Lucide** (ícones) e **Motion** (animações).
+- **Supabase JS**: usado no cliente apenas para autenticação (Supabase Auth).
+- Os dados de eventos, comunidade e agenda vêm da API Express do [backend](https://github.com/vitoria-barbosa/ConectaIFPI-Backend), pelo caminho relativo `/api`. O frontend não acessa diretamente as tabelas do Supabase.
+
+## 📁 Estrutura do repositório
 
 ```
-ConectaIFPI-frontend/
+ConectaIFPI-Frontend/
 ├── src/
-│   ├── api/                   # Cliente HTTP e operações da API
-│   ├── componentes/           # Componentes reutilizáveis
-│   ├── config/                # Configuração do Supabase no cliente
-│   ├── contextos/             # Contextos globais, como autenticação
-│   ├── paginas/               # Páginas da plataforma
-│   └── tipos/                 # Tipos usados pelo frontend
-├── .env.example
+│   ├── api/            # Chamadas HTTP à API (eventos, comunidade, agenda)
+│   ├── componentes/    # Componentes reutilizáveis
+│   ├── config/         # Cliente Supabase (autenticação)
+│   ├── contextos/      # Contextos globais, como autenticação
+│   ├── paginas/        # Catálogo, detalhes do evento e gestão de eventos
+│   └── tipos/          # Tipos usados pelo frontend
+├── AGENTS.md           # Regras para agentes de IA
+├── ESPECIFICACAO.md    # Requisitos, histórias e cenários BDD
+├── .env.example        # Exemplo de configuração, sem segredos
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts
+└── vite.config.ts      # Inclui o proxy /api do ambiente de desenvolvimento
 ```
 
-## 🎨 Identidade Visual e Design System
+---
 
-Inspirada no design limpo do SUAP e nas cores oficiais do IFPI:
-
-| Elemento                   | Token / Hex           | Aplicação                                              |
-| -------------------------- | --------------------- | ------------------------------------------------------ |
-| **Verde IFPI (Primário)**  | `#2F9E41`             | Ações principais, botões de destaque, badges positivos |
-| **Vermelho IFPI (Alerta)** | `#CD191E`             | Selos de comunicados urgentes, botões críticos, avisos |
-| **Fundo Neutro / Cards**   | `#FFFFFF` / `#F4F6F8` | Planos de fundo limpos, cards com bordas suaves        |
-| **Texto Principal**        | `#1F2937`             | Tipografia de alto contraste                           |
-| **Tipografia**             | **Open Sans**         | Fonte obrigatória em toda a interface                  |
-
-## 🚀 Instalação e Configuração Local
+## 🚀 Como executar
 
 ### Pré-requisitos
 
-- Node.js (versão 20.19+ recomendada)
+- Node.js 20.19 ou superior e npm
 - Git
-- Projeto configurado no Supabase
+- Um projeto no Supabase com o script [`BD.sql`](https://github.com/vitoria-barbosa/ConectaIFPI-Backend/blob/main/BD.sql) aplicado (veja o README do backend)
+- A API em execução: a hospedada (`https://conectaifpi-backend.onrender.com`) ou uma cópia local do backend
 
-### Configuração de Ambiente (.env)
+### Configuração
+
+Copie o exemplo e preencha com as chaves **públicas** do seu projeto Supabase:
+
+```bash
+cp .env.example .env.local
+```
 
 ```env
 VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica
-# Build de produção: URL pública da API. Deixe vazio no desenvolvimento.
-VITE_API_URL=https://sua-api
-# Desenvolvimento: destino do proxy /api (padrão: https://conectaifpi-backend.onrender.com).
+VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica-do-supabase
+
+# Build de produção: URL pública da API. Em desenvolvimento, deixe vazio para usar o proxy do Vite.
+# VITE_API_URL=https://conectaifpi-backend.onrender.com
+
+# Desenvolvimento: destino do proxy /api (padrão: API hospedada).
 # API_PROXY_TARGET=http://localhost:3000
 ```
 
-Configure essas variáveis em `.env.local`. O frontend usa a chave pública do Supabase para autenticação; chamadas de dados são encaminhadas à API separada.
+Nunca versione o `.env.local`. O repositório traz apenas o `.env.example`, sem segredos.
 
-O frontend consome os dados de eventos, comunidade e agenda pela API Express,
-no caminho relativo `/api`; não acessa diretamente as tabelas do Supabase.
-As operações ficam separadas entre `src/api` (HTTP), `src/servicos`
-(operações usadas pela interface) e `server/servicos` (persistência/regras).
-Em produção, as rotas protegidas validam o token Bearer do Supabase Auth. O
-cabeçalho de perfil usado para as contas de demonstração só é aceito fora do
-ambiente de produção e não deve ser considerado um mecanismo de autenticação.
+### Execução
 
-| Recurso | Operações HTTP |
+```bash
+npm install
+npm run dev
+```
+
+A aplicação abre em `http://localhost:5173`. Para usar o backend local, inicie a API (porta 3000) e defina `API_PROXY_TARGET=http://localhost:3000` no `.env.local`.
+
+### Build de produção
+
+```bash
+npm run build     # verifica os tipos e gera dist/
+npm run preview   # serve o build localmente
+```
+
+Em produção, configure `VITE_API_URL` com a URL da API e, no backend, `FRONTEND_URL` com a origem do frontend.
+
+---
+
+## 🤖 Registro de uso de IA
+
+As regras usadas para orientar os agentes estão em [`AGENTS.md`](./AGENTS.md).
+
+| Ferramenta / modelo | Tarefa |
 | --- | --- |
-| Eventos | `GET` e `POST /api/eventos`, `GET`, `PATCH` e `DELETE /api/eventos/{id}` |
-| Comunicados | `GET` e `POST /api/comunidade/{eventoId}/comunicados`, `PATCH` e `DELETE /api/comunidade/comunicados/{id}` |
-| Dúvidas | `GET` e `POST /api/comunidade/{eventoId}/duvidas`, `PATCH` e `DELETE /api/comunidade/duvidas/{id}`, `PATCH /api/comunidade/duvidas/{id}/resposta` |
-| Favoritos da agenda | `GET /api/agenda/{usuarioId}`, `POST /api/agenda`, `DELETE /api/agenda/{usuarioId}/{eventoId}` |
-| Saúde | `GET /api/saude` |
+| **Google AI Studio** | Geração inicial do backend e do frontend a partir da especificação ([`ESPECIFICACAO.md`](./ESPECIFICACAO.md)). |
+| **Agente do VS Code** (normalmente com o modelo GPT Luna) | Desenvolvimento e ajustes ao longo do projeto. |
+| **Claude** | Refatorações na fase final e redação do README. |
 
-### Contrato da API RESTful
+Todas as decisões e alterações sugeridas pelas ferramentas de IA foram revisadas pela equipe.
 
-As rotas abaixo são montadas sob `/api`. `{id}`, `{eventoId}` e `{usuarioId}` são parâmetros de caminho. As coleções usam substantivos no plural (`eventos`, `comunicados` e `duvidas`); `/comunidade` e `/agenda` são os agrupadores usados pelas rotas atuais. Requisições autenticadas devem enviar `Authorization: Bearer <token>`.
+---
 
-Respostas JSON de sucesso com conteúdo seguem o formato `{"sucesso": true, "dados": ...}`. Erros JSON seguem `{"sucesso": false, "erro": "mensagem"}`. Exclusões bem-sucedidas retornam `204 No Content`, sem corpo.
+## 🔒 Diretrizes de segurança
 
-| Método | URI | Payload da requisição | Sucesso | Erros retornados |
-| --- | --- | --- | --- | --- |
-| `GET` | `/api/eventos` | Sem corpo; filtros opcionais `?area={area}&busca={texto}` | `200` — `{sucesso, dados: Evento[]}` | `400` área inválida; `500` erro interno |
-| `GET` | `/api/eventos/{id}` | Sem corpo | `200` — `{sucesso, dados: Evento}` | `404` evento inexistente; `500` erro interno |
-| `POST` | `/api/eventos` | `multipart/form-data`: campos do evento e arquivo `fotoCapa` | `201` — `{sucesso, dados: Evento}` e cabeçalho `Location` | `400` payload/campos inválidos; `401` não autenticado; `403` sem permissão de servidor; `413` foto acima de 5 MB; `415` formato inválido; `500` erro interno |
-| `PATCH` | `/api/eventos/{id}` | JSON com um ou mais campos; a foto de capa não é atualizada por esta rota | `200` — `{sucesso, dados: Evento}` | `400` payload/campos inválidos; `401` não autenticado; `403` sem permissão de servidor; `404` evento inexistente; `500` erro interno |
-| `PATCH` | `/api/eventos/{id}/foto` | `multipart/form-data` com arquivo `fotoCapa` | `200` — `{sucesso, dados: Evento}` | `400` arquivo ausente; `401` não autenticado; `403` sem permissão de edição; `413` foto acima de 5 MB; `415` formato inválido; `404` evento inexistente; `500` erro interno |
-| `DELETE` | `/api/eventos/{id}` | Sem corpo | `204` — sem corpo | `401` não autenticado; `403` sem permissão de servidor; `404` evento inexistente; `500` erro interno |
-| `GET` | `/api/comunidade/{eventoId}/comunicados` | Sem corpo | `200` — `{sucesso, dados: Comunicado[]}` | `500` erro interno |
-| `POST` | `/api/comunidade/{eventoId}/comunicados` | `{"mensagem": "Texto do comunicado"}` | `201` — `{sucesso, dados: Comunicado}` e cabeçalho `Location` | `400` mensagem inválida; `401` não autenticado; `403` fora da organização; `404` evento inexistente; `500` erro interno |
-| `PATCH` | `/api/comunidade/comunicados/{id}` | `{"mensagem": "Texto atualizado"}` | `200` — `{sucesso, dados: Comunicado}` | `400` payload inválido; `401` não autenticado; `403` fora da organização; `404` comunicado inexistente; `500` erro interno |
-| `DELETE` | `/api/comunidade/comunicados/{id}` | Sem corpo | `204` — sem corpo | `401` não autenticado; `403` fora da organização; `404` comunicado inexistente; `500` erro interno |
-| `GET` | `/api/comunidade/{eventoId}/duvidas` | Sem corpo | `200` — `{sucesso, dados: Duvida[]}` | `500` erro interno |
-| `POST` | `/api/comunidade/{eventoId}/duvidas` | `{"pergunta": "Pergunta com pelo menos cinco caracteres"}` | `201` — `{sucesso, dados: Duvida}` e cabeçalho `Location` | `400` pergunta inválida; `401` não autenticado; `404` evento inexistente; `500` erro interno |
-| `PATCH` | `/api/comunidade/duvidas/{id}` | `{"pergunta": "Pergunta atualizada com pelo menos cinco caracteres"}` | `200` — `{sucesso, dados: Duvida}` | `400` pergunta inválida; `401` não autenticado; `403` usuário não é o autor; `404` dúvida inexistente; `500` erro interno |
-| `PATCH` | `/api/comunidade/duvidas/{id}/resposta` | `{"resposta": "Resposta da organização"}` | `200` — `{sucesso, dados: Duvida}` | `400` resposta vazia; `401` não autenticado; `403` fora da organização; `404` dúvida inexistente; `500` erro interno |
-| `DELETE` | `/api/comunidade/duvidas/{id}` | Sem corpo | `204` — sem corpo | `401` não autenticado; `403` não é autor nem organização; `404` dúvida inexistente; `500` erro interno |
-| `GET` | `/api/agenda/{usuarioId}` | Sem corpo | `200` — `{sucesso, dados: ItemAgenda[]}` | `401` não autenticado; `403` agenda de outro usuário; `500` erro interno |
-| `POST` | `/api/agenda` | `{"eventoId": "id-do-evento"}` | `201` — `{sucesso, dados: ItemAgenda}` e cabeçalho `Location` | `400` evento inválido; `401` não autenticado; `404` evento inexistente; `500` erro interno |
-| `DELETE` | `/api/agenda/{usuarioId}/{eventoId}` | Sem corpo | `204` — sem corpo | `401` não autenticado; `403` agenda de outro usuário; `404` favorito inexistente; `500` erro interno |
-| `GET` | `/api/saude` | Sem corpo | `200` — `{"status": "online", "aplicacao": "...", "fuso": "...", "horario_servidor": "..."}` | — |
+- **Links externos:** todo link externo (especialmente SUAP) usa `target="_blank" rel="noopener noreferrer"` contra _tabnabbing_.
+- **XSS:** o conteúdo do mural é exibido com a interpolação padrão do React, sem `dangerouslySetInnerHTML`.
+- **Permissões:** regras de acesso validadas nos middlewares do Express e nas políticas de RLS do Supabase.
+- **E-mail institucional:** servidores e coorganizadores precisam de domínio `@ifpi.edu.br` ou `@aluno.ifpi.edu.br`.
+- **Credenciais:** nenhuma credencial é versionada; o cliente usa apenas a chave pública (anon) do Supabase.
 
-Em endpoints protegidos, uma falha ao validar sessão ou perfil no Supabase também pode retornar `503`.
+## 🎨 Identidade visual
 
-#### Cadastro de evento
-
-O cadastro envia todos os campos obrigatórios como partes de formulário e a imagem binária no campo `fotoCapa`. São aceitos JPG, PNG e WebP de até 5 MB. O serviço cria o evento, envia a imagem para `fotos-eventos/<id-do-evento>/<arquivo>` e grava esse caminho em `fotoCapaUrl`; o frontend resolve o caminho para a URL pública do bucket. Caminhos locais e URLs externas não são aceitos para capas.
-
-Exemplo de envio pelo navegador:
-
-```ts
-const formulario = new FormData();
-formulario.append("nome", "Semana de Tecnologia");
-formulario.append("descricao", "Programação acadêmica do campus");
-formulario.append("fotoCapa", arquivoSelecionado);
-
-await fetch("/api/eventos", {
-  method: "POST",
-  headers: { Authorization: `Bearer ${token}` },
-  body: formulario,
-});
-```
-
-Os demais campos obrigatórios são `areaConhecimento`, `local`, `dataHoraInicioInscricoes`, `dataHoraTerminoInscricoes`, `dataHoraInicio`, `dataHoraTermino`, `cargaHoraria`, `tipoEvento`, `emiteCertificado`, `possuiVagasOrganizacao`, `linkInscricaoSuap`, `linkEventoSuap`, `linkCertificadoSuap`, `organizadorId`, `organizadorNome` e `organizadorEmail`. Não defina manualmente o cabeçalho `Content-Type` ao enviar `FormData`; o navegador adiciona o limite multipart. Os modelos retornados são `Evento` (inclui `id` e `coorganizadoresIds`), `Comunicado` (`id`, `eventoId`, `autorId`, `autorNome`, `mensagem`, `criadoEm`), `Duvida` (`id`, `eventoId`, `autorId`, `autorNome`, `autorEmail`, `pergunta`, `criadoEm` e, quando respondida, `resposta`, `respondidoPorNome`, `respondidoPorId`, `respondidoEm`) e `ItemAgenda` (`id`, `usuarioId`, `eventoId`).
-
-Os demais payloads de escrita seguem estes modelos:
-
-```json
-{ "mensagem": "Texto do comunicado" }
-{ "pergunta": "Pergunta com pelo menos cinco caracteres" }
-{ "resposta": "Resposta da organização" }
-{ "eventoId": "id-do-evento" }
-```
-
-Os endpoints de escrita e os endpoints de leitura de agenda exigem autenticação conforme indicado; comunicados oficiais e respostas são restritos à organização do evento.
-
-## 🔒 Diretrizes de Segurança
-
-- **Links Externos:** Todo link externo (especialmente SUAP) utiliza estritamente `target="_blank" rel="noopener noreferrer"` para mitigar riscos de _tabnabbing_.
-- **Prevenção XSS:** Interpolação nativa de React para evitar injeção de script em comentários públicos.
-- **Permissões Granulares:** Regras de acesso às respostas do mural e cadastro de eventos validadas tanto na camada de intermediários do Express quanto nas políticas de RLS do Supabase.
-- **Validação Institucional:** E-mails de servidores e organizadores são validados com domínios oficiais do IFPI (`@ifpi.edu.br` ou `@aluno.ifpi.edu.br`).
-# Repositório do frontend
-
-Este repositório contém a aplicação React em `src/`. O backend Express é mantido separadamente no repositório `ConectaIFPI-backend`.
-
-## Desenvolvimento
-
-1. Copie `.env.example` para `.env.local` e preencha as credenciais públicas do Supabase.
-2. Execute `npm install`.
-3. Execute `npm run dev`; o Vite encaminha as chamadas `/api` para a API hospedada (`https://conectaifpi-backend.onrender.com`). Para usar um backend local, defina `API_PROXY_TARGET=http://localhost:3000` no `.env.local`.
-4. Para apontar para uma API hospedada em outro endereço, configure `VITE_API_URL` no ambiente de build e `FRONTEND_URL` no backend.
-
-`npm run build` valida os tipos TypeScript e gera os arquivos estáticos em `dist/`.
+| Elemento | Token / Hex | Aplicação |
+| --- | --- | --- |
+| **Verde IFPI (primário)** | `#2F9E41` | Ações principais, botões de destaque, badges positivos |
+| **Vermelho IFPI (alerta)** | `#CD191E` | Comunicados urgentes, botões críticos, avisos |
+| **Fundo neutro / cards** | `#FFFFFF` / `#F4F6F8` | Planos de fundo e cards |
+| **Texto principal** | `#1F2937` | Tipografia de alto contraste |
+| **Tipografia** | **Open Sans** | Toda a interface |
